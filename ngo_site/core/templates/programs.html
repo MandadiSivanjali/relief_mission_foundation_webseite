@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="page-section">
+  <h1 class="page-title">Our Programs</h1>
+
+  {% if programs %}
+  <div class="card-grid">
+    {% for program in programs %}
+    <div class="info-card">
+      <div class="card-content">
+        {% if program.image %}
+        <img src="{{ program.image.url }}" class="card-img" alt="{{ program.title }}">
+        {% else %}
+        <img src="{% static 'images/placeholder.jpg' %}" class="card-img" alt="{{ program.title }}">
+        {% endif %}
+        
+        <div class="card-text-section">
+          <h2 class="card-title">{{ program.title }}</h2>
+          <p class="card-text">{{ program.short_desc }}</p>
+          <a href="{% url 'program_detail' program.slug %}" class="btn-primary">Know More</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>No programs available at the moment.</p>
+  {% endif %}
+
+</div>
+
+<style>
+.page-section {
+    width: 90%;
+    margin: 40px auto;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: #2F3E2E;
+    margin-bottom: 30px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* single column for mobile */
+    gap: 25px;
+}
+
+.info-card {
+    background: #D4EEDB;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    transition: 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+}
+
+.card-content {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    flex-wrap: wrap; /* makes it responsive */
+}
+
+.card-img {
+    width: 180px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.card-text-section {
+    flex: 1;
+}
+
+.card-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #2F3E2E;
+    margin-bottom: 10px;
+}
+
+.card-text {
+    font-size: 15px;
+    color: #355E3B;
+    margin-bottom: 12px;
+}
+
+.btn-primary {
+    padding: 8px 15px;
+    background: #5D8148;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+</style>
+
+{% endblock %}

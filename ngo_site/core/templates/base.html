@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relief Mission Foundation</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/pastel.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar 
+        {% if page == 'home' %} nav-home 
+        {% elif page == 'about' %} nav-about 
+        {% elif page == 'programs' %} nav-programs 
+        {% elif page == 'gallery' %} nav-gallery 
+        {% elif page == 'donate' %} nav-donate 
+        {% elif page == 'volunteer' %} nav-volunteer 
+        {% elif page == 'contact' %} nav-contact 
+        {% endif %}">
+        
+        <div class="nav-container">
+            <a href="/" class="logo">Relief Mission Foundation</a>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/programs/">Programs</a></li>
+                <li><a href="/gallery/">Gallery</a></li>
+                <li><a href="/donate/" class="donate-btn">Donate</a></li>
+                <li><a href="/volunteer/">Volunteer</a></li>
+                <li><a href="/contact/">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2025 Relief Mission Foundation | Serving Humanity with Love</p>
+    </footer>
+
+</body>
+</html>

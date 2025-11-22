@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="form-container">
+    <h2 style="text-align:center;">Make a Donation</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Your Full Name</label>
+        <input type="text" name="name" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" required>
+
+        <label>Phone Number</label>
+        <input type="text" name="phone" required>
+
+        <label>Donation Amount (INR)</label>
+        <input type="number" name="amount" required>
+
+        <label>Upload Payment Screenshot</label>
+        <input type="file" name="screenshot" accept="image/*" required>
+
+        <label>Message (Optional)</label>
+        <textarea name="message" rows="4"></textarea>
+
+        <button type="submit">Submit Donation</button>
+    </form>
+</div>
+
+{% endblock %}

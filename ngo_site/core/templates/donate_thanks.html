@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="thankyou-container">
+
+  <!-- Floating Hearts -->
+  <div class="floating-hearts">
+    <div>💚</div><div>💚</div><div>💚</div><div>💚</div><div>💚</div>
+  </div>
+
+  <div class="thankyou-card">
+    <h1 class="thank-title">Thank You for Your Donation!</h1>
+
+    <p class="thank-text">
+      Your support means the world to us.  
+      You are helping change lives and spread hope.  
+      Thank you for your kindness and generosity! 💖
+    </p>
+
+    <a href="/" class="btn-primary">Return Home</a>
+  </div>
+
+</div>
+
+<style>
+.thankyou-container {
+  text-align: center;
+  padding: 60px 20px;
+  position: relative;
+}
+
+.thankyou-card {
+  background: #ffffffcc;
+  padding: 40px;
+  border-radius: 18px;
+  width: 540px;
+  margin: 0 auto;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.18);
+  backdrop-filter: blur(6px);
+  animation: glowCard 3s infinite alternate;
+}
+
+@keyframes glowCard {
+  0% { box-shadow: 0 6px 18px rgba(0,0,0,0.15); }
+  100% { box-shadow: 0 6px 26px rgba(124,160,131,0.65); }
+}
+
+.thank-title {
+  font-size: 32px;
+  color: #355E3B;
+  margin-bottom: 15px;
+}
+
+.thank-text {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+.floating-hearts div {
+  position: absolute;
+  font-size: 30px;
+  animation: floatUp 6s infinite ease-out;
+  opacity: 0.85;
+}
+
+.floating-hearts div:nth-child(1) { left: 14%; animation-delay: 0s; }
+.floating-hearts div:nth-child(2) { left: 32%; animation-delay: 1.2s; }
+.floating-hearts div:nth-child(3) { left: 50%; animation-delay: 2.3s; }
+.floating-hearts div:nth-child(4) { left: 68%; animation-delay: 1.5s; }
+.floating-hearts div:nth-child(5) { left: 85%; animation-delay: 0.7s; }
+
+@keyframes floatUp {
+  0% { transform: translateY(20px); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: translateY(-320px); opacity: 0; }
+}
+</style>
+
+{% endblock %}

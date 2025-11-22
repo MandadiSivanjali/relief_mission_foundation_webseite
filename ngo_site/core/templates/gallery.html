@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="page-section">
+
+    <h1 class="page-title">Photo Gallery</h1>
+
+    {% if gallery %}
+    <div class="gallery-grid">
+        {% for image in gallery %}
+        <div class="gallery-card">
+            <div class="img-wrapper">
+                {% if image.image %}
+                <img src="{{ image.image.url }}" alt="{{ image.caption }}" class="gallery-img">
+                {% else %}
+                <p>No image available</p>
+                {% endif %}
+            </div>
+            {% if image.caption %}
+            <p class="gallery-caption">{{ image.caption }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No images uploaded yet.</p>
+    {% endif %}
+
+</div>
+
+<style>
+.page-section {
+    width: 90%;
+    margin: 40px auto;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: #2F3E2E;
+    margin-bottom: 30px;
+}.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* max 1fr, min 180px */
+    gap: 20px;
+    justify-items: center; /* centers cards if fewer images */
+}
+
+.gallery-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 220px; /* limits card size so it doesn't stretch full width */
+    background: #D4EEDB;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    transition: 0.3s ease;
+}
+
+.img-wrapper {
+    width: 100%;
+    padding-top: 100%; /* keeps square shape */
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-caption {
+    width: 100%;
+    background: #F5FFF7;
+    padding: 8px;
+    text-align: center;
+    font-size: 14px;
+    color: #355E3B;
+    font-weight: 500;
+    border-top: 1px solid #e7f6e7;
+}
+
+</style>
+
+{% endblock %}

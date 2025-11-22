@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="form-container">
+    <h2 style="text-align:center;">Volunteer Registration</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Your Full Name</label>
+        <input type="text" name="name" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" required>
+
+        <label>Phone Number</label>
+        <input type="text" name="phone" required>
+
+        <label>Select Area of Interest</label>
+        <select name="interest" required>
+            <option value="">-- Choose --</option>
+            <option>Teaching</option>
+            <option>Fundraising</option>
+            <option>Field Volunteering</option>
+            <option>Medical Support</option>
+            <option>Women Empowerment Workshops</option>
+        </select>
+
+        <label>Why do you want to volunteer?</label>
+        <textarea name="reason" rows="4" required></textarea>
+
+        <button type="submit">Submit Form</button>
+    </form>
+</div>
+
+{% endblock %}

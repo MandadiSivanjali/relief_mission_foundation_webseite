@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="page-section">
+    <h1 class="page-title">{{ program.title }}</h1>
+    
+    {% if program.image %}
+    <img src="{{ program.image.url }}" alt="{{ program.title }}" class="detail-img">
+    {% endif %}
+    
+    <p class="program-desc">{{ program.description }}</p>
+</div>
+
+<style>
+.detail-img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.program-desc {
+    font-size: 16px;
+    color: #355E3B;
+}
+</style>
+
+{% endblock %}
